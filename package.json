@@ -1,0 +1,52 @@
+{
+  "name": "masonry_node",
+  "version": "0.0.0",
+  "main": "packages/appjs-runtime/src/index.ts",
+  "types": "packages/appjs-runtime/src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./packages/appjs-runtime/src/index.ts",
+      "default": "./packages/appjs-runtime/src/index.ts"
+    },
+    "./native": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "private": false,
+  "workspaces": [
+    ".",
+    "packages/*",
+    "examples"
+  ],
+  "napi": {
+    "name": "masonry_node",
+    "triples": {
+      "defaults": false,
+      "additional": [
+        "x86_64-pc-windows-msvc",
+        "x86_64-unknown-linux-gnu"
+      ]
+    }
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@napi-rs/cli": "^2.17.0",
+    "ava": "^5.1.1"
+  },
+  "ava": {
+    "timeout": "3m"
+  },
+  "engines": {
+    "node": ">= 10"
+  },
+  "scripts": {
+    "artifacts": "napi artifacts",
+    "build": "napi build --platform --release",
+    "build:debug": "napi build --platform",
+    "prepublishOnly": "napi prepublish -t npm",
+    "test": "ava",
+    "universal": "napi universal",
+    "version": "napi version"
+  }
+}

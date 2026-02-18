@@ -1,0 +1,17 @@
+{
+  "name": "masonry_node-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    
+  },
+  "dependencies": {
+    "masonry_node": "file:..",
+    "masonry_node-solid-renderer": "workspace:*",
+    "solid-js": "^1.9.11"
+  },
+  "devDependencies": {
+    "bun-types": "^1.3.9",
+    "typescript": "^5.9.2"
+  }
+}
